@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "sipeka",
+	"main": "src/index.js",
+	"compatibility_date": "2026-11-22",
+	"workers_dev": true,
+	"preview_urls": false,
+	// Frontend Vue (hasil "npm run build" di folder root SIPEKA)
+	// disajikan oleh Worker yang sama: satu alamat, tanpa CORS.
+	// /api/* selalu ke Worker.
+	"assets": {
+		"directory": "../dist",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	// Login memakai akun SIPEKA sendiri (email + password).
+	// Fallback Cloudflare Access (TEAM_DOMAIN / POLICY_AUD) sudah
+	// tidak dipakai, sehingga tidak dikonfigurasi lagi.
+	"d1_databases": [
+		// PRODUKSI (data kader asli) sejak peralihan Tahap 4.
+		// Rollback: tukar nama binding "DB" <-> "DB_UJI" lalu deploy ulang.
+		{
+			"binding": "DB",
+			"database_name": "sipeka-prod",
+			"database_id": "f0b5cac4-3c93-440d-8faa-505c7a855060"
+		},
+		// Database uji lama (data dummy 2C-3). Tidak dipakai kode aplikasi.
+		{
+			"binding": "DB_UJI",
+			"database_name": "sipeka-db",
+			"database_id": "a2bbcad0-af63-4df2-a49e-1db7a6eeb8f4"
+		},
+	],
+}

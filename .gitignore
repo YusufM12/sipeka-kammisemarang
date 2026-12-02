@@ -1,0 +1,73 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+.eslintcache
+
+# Cypress
+/cypress/videos/
+/cypress/screenshots/
+
+# Vitest
+__screenshots__/
+
+# Vite
+*.timestamp-*-*.mjs
+
+# SIPEKA: prototipe dummy lama (tidak dipakai, lihat _prototipe-lama/README.md)
+_prototipe-lama/
+
+# SIPEKA: backup database TIDAK BOLEH masuk Git (berisi data kader)
+backup-sipeka-*.sql
+**/backup-sipeka-*.sql
+*.sql.bak
+
+# SIPEKA: konfigurasi sementara gladi/test (dibuat & dihapus otomatis)
+.wrangler-gladi-*.json
+.wrangler-uji-prod-*.jsonc
+# SIPEKA: data kader asli & hasil impor hanya di folder privat (di luar proyek)
+*.xlsx
+
+# SIPEKA: state lokal wrangler (database uji lokal, cache)
+.wrangler/
+**/.wrangler/
+
+# SIPEKA: rahasia lokal Worker (jika suatu saat dipakai)
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# SIPEKA: catatan kerja/draf review (bukan bagian aplikasi)
+sipeka-backend/drafts/
+
+# SIPEKA: file data lain yang tidak boleh ikut
+*.csv
+*.xls
+*.sqlite
+*.sqlite3
+*.db

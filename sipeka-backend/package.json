@@ -1,0 +1,28 @@
+{
+  "name": "sipeka-backend",
+  "version": "1.0.0",
+  "description": "SIPEKA API - Cloudflare Worker + D1",
+  "private": true,
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/local/run-all.mjs",
+    "build:frontend": "npm --prefix .. run build",
+    "deploy:check": "npm run build:frontend && wrangler deploy --dry-run",
+    "deploy": "npm run build:frontend && wrangler deploy",
+    "test:produksi": "node tests/local/uji-setup-produksi.mjs",
+    "produksi:super-admin": "node tools/buat-super-admin.mjs",
+    "impor:periksa": "node tools/impor-kader/impor-kader.mjs periksa",
+    "impor:sql": "node tools/impor-kader/impor-kader.mjs sql",
+    "khos:usulan": "node tools/khos-awal/khos-awal.mjs usulan",
+    "khos:sql": "node tools/khos-awal/khos-awal.mjs sql"
+  },
+  "keywords": [],
+  "dependencies": {
+    "jose": "^6.2.18"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0",
+    "wrangler": "^4.166.0"
+  }
+}
